@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EmojiWord — لعبة تخمين أونلاين</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">✨</div>
+      <div class="title">
+        <div class="name">EmojiWord</div>
+        <div class="tag">  To My Love  </div>
+      </div>
+    </div>
+
+    <div class="pill" id="roomPill" hidden>
+      <span class="muted">الغرفة</span>
+      <span class="code" id="roomCodeText">—</span>
+      <button class="mini" id="copyRoomBtn" title="نسخ كود الغرفة">نسخ</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- شاشة الدخول -->
+    <section class="card" id="lobbyCard">
+      <div class="cardHead">
+        <h2>ابدأ بسرعة</h2>
+        <p class="muted">أنشئ غرفة وشارك الكود مع صديقك، أو انضم لكود جاهز.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3>إنشاء غرفة</h3>
+          <label class="field">
+            <span>اسمك</span>
+            <input id="nameCreate" placeholder="مثال: Mohammed" maxlength="18"/>
+          </label>
+          <button class="btn primary" id="createBtn">إنشاء غرفة</button>
+          <p class="hint">سيتم توليد كود، انسخه لصديقك.</p>
+        </div>
+
+        <div class="panel">
+          <h3>انضم لغرفة</h3>
+          <label class="field">
+            <span>اسمك</span>
+            <input id="nameJoin" placeholder="مثال: Teeba" maxlength="18"/>
+          </label>
+          <label class="field">
+            <span>كود الغرفة</span>
+            <input id="roomJoin" placeholder="مثال: 8KQ2M" maxlength="8" style="text-transform:uppercase"/>
+          </label>
+          <button class="btn" id="joinBtn">انضم</button>
+          <p class="hint">مسموح لاعبين فقط داخل الغرفة.</p>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <span class="dot"></span>
+        <span>🤎صُممت لأجمل انسانة بالعالم</span>
+      </div>
+    </section>
+
+    <!-- شاشة اللعب -->
+    <section class="card" id="gameCard" hidden>
+      <div class="gameTop">
+        <div class="status">
+          <div class="badge" id="statusBadge">WAITING</div>
+          <div class="meta">
+            <div class="level">المستوى: <b id="levelText">—</b></div>
+            <div class="theme muted" id="themeText">—</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="startBtn" hidden>ابدأ اللعبة</button>
+          <button class="btn danger" id="endBtn" hidden>إنهاء</button>
+        </div>
+      </div>
+
+      <div class="gameGrid">
+        <div class="tile big">
+          <div class="tileHead">
+            <h3>التلميح (إيموجي)</h3>
+            <span class="muted">اعتمد على الإيموجي والأحرف المكشوفة</span>
+          </div>
+          <div class="emoji" id="emojiText">—</div>
+        </div>
+
+        <div class="tile">
+          <div class="tileHead">
+            <h3>الكلمة</h3>
+            <span class="muted">• تعني حرف مخفي</span>
+          </div>
+          <div class="mask" id="maskText">—</div>
+          <div class="turn" id="turnText">—</div>
+        </div>
+
+        <div class="tile">
+          <div class="tileHead">
+            <h3>اللاعبون</h3>
+            <span class="muted">نقاط + دور</span>
+          </div>
+          <div class="players" id="playersList"></div>
+        </div>
+
+        <div class="tile wide">
+          <div class="tileHead">
+            <h3>التخمين</h3>
+            <span class="muted">اكتب الكلمة كاملة ثم أرسل</span>
+          </div>
+
+          <div class="guessRow">
+            <input id="guessInput" placeholder="اكتب تخمينك هنا..." maxlength="30" disabled />
+            <button class="btn primary" id="guessBtn" disabled>إرسال</button>
+          </div>
+
+          <div class="log" id="logBox"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

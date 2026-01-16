@@ -1,0 +1,9 @@
+EmojiWordOnline/
+  server.js
+  package.json
+  words.js
+  public/
+    index.html
+    styles.css
+    app.js
+
